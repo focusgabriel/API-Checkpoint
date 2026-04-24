@@ -1,0 +1,19 @@
+ [{
+    "id": "Date.now()",
+    "name": "charlie",
+    "age": "21",
+    "email": "charlesuchendu750@gmail.com"
+},
+{
+    "id": "Date.now()",
+    "name": "Gabriel",
+    "age": "20",
+    "email": "gabriel@gmail.com"
+},
+{
+    "id": "Date.now()",
+    "name": "Micheal",
+    "age": "22",
+    "email": "micheal@gmail.com"
+}
+]
