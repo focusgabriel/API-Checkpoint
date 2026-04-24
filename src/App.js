@@ -13,24 +13,14 @@ export default function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios.get("/UserList.json", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(user),
-    })
-      .then((res) => res.json())
-      .then((res) => console.log(res))
-      .catch((err) => console.log(err));
+
     const newUser = {
-    name: Name.current.value,
-    age: Age.current.value,
-    email: Email.current.value
+      name: Name.current.value,
+      age: Age.current.value,
+      email: Email.current.value,
     };
 
-    setUser(prevUser => [...prevUser, newUser]);
+    setUser((prevUser) => [...prevUser, newUser]);
 
     Name.current.value = "";
     Age.current.value = "";
@@ -38,15 +28,29 @@ export default function App() {
   };
 
   useEffect(() => {
+    const savedUsers = localStorage.getItem("users");
+
+    if (savedUsers) {
+      setUser(JSON.parse(savedUsers));
+      return;
+    }
+
     axios
       .get("/UserList.json")
       .then((response) => {
         setUser(response.data);
+        localStorage.setItem("users", JSON.stringify(response.data));
       })
       .catch((error) => {
         console.log(error);
       });
   }, []);
+
+  useEffect(() => {
+    if (user.length > 0) {
+      localStorage.setItem("users", JSON.stringify(user));
+    }
+  }, [user]);
 
   return (
     <div>
@@ -71,9 +75,9 @@ export default function App() {
       <h1 className="h1">User's JSON Data</h1>
       {user.map((item) => (
         <div key={item.id} className="main">
-          <p> {item.name} </p>
-          <p> {item.age} </p>
-          <p> {item.email} </p>
+          <p>{JSON.stringify(item.name)}</p>
+          <p>{JSON.stringify(item.age)}</p>
+          <p>{JSON.stringify(item.email)}</p>
         </div>
       ))}
     </div>
